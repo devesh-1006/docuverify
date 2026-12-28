@@ -469,7 +469,7 @@ function App() {
 
           {activePage === "verify" && (
             <section className="mx-auto max-w-3xl">
-              <div className="mb-7"><p className="eyebrow">DOCUMENT CHECK</p><h1 className="mb-2 text-3xl font-semibold tracking-tight">Verify a document</h1><p className="mb-0 text-sm leading-6 text-slate">Upload a PDF to compare its SHA-256 fingerprint with the on-chain registry.</p></div>
+              <div className="mb-7"><p className="eyebrow">DOCUMENT CHECK</p><h1 className="mb-2 text-3xl font-semibold tracking-tight">Verify a document</h1><p className="mb-0 text-sm leading-6 text-slate">Upload a PDF to compare its SHA-256 fingerprint with the on-chain registry.</p><details className="mt-3 text-sm text-slate"><summary className="cursor-pointer">Optional local OCR check</summary><p>Run <code>python triage.py sample.pdf</code> in the project folder to preview the document type, IDs and dates. See the README for setup. Review extracted fields against the original before checking its fingerprint.</p></details></div>
               <form onSubmit={handleVerify} className="panel space-y-5">
                 <Field label="PDF to verify" hint="The document is read locally and is not uploaded during verification.">
                   <input className="form-input file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand" type="file" accept="application/pdf,.pdf" onChange={(event) => { setVerifyFile(event.target.files?.[0] || null); setVerification(null); }} />
