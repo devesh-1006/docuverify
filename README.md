@@ -162,3 +162,15 @@ package-lock.json               Reproducible npm dependency versions
 ## Screenshots
 
 Screenshot placeholders for the portfolio: add `dashboard.png`, `verified-document.png`, and `issuer-management.png` under a `screenshots/` folder after running the local demo.
+
+## Optional local PDF triage
+
+Before using Verify a document, run this separate CLI on a trusted demonstration PDF. Install Python 3.10+, Poppler (pdftoppm) and Tesseract with English data on PATH. No wallet, cloud API or IPFS needed.
+
+```sh
+python -m pip install -r requirements-triage.txt
+python -m unittest test_triage
+python triage.py sample.pdf
+```
+
+The tool renders page one in a temporary directory and performs OCR. A TF-IDF logistic regression classifier trained on 12 illustrative phrases suggests certificate, invoice or transcript, abstaining below a heuristic 0.55 score. Rules extract labeled IDs and ISO date candidates, joining digit groups split by OCR. Review missing or conflicting IDs manually. OCR may change characters and spaces. The tests use generated PDFs, not a real-world accuracy benchmark. Classification cannot establish authenticity. Use the existing registry check independently.
